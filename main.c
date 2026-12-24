@@ -99,7 +99,7 @@ int main(void) {
     sceGuDepthFunc(GU_GEQUAL);
     sceGuFrontFace(GU_CW);
     sceGuShadeModel(GU_SMOOTH);
-    sceGuEnable(GU_CULL_FACE);
+    sceGuDisable(GU_CULL_FACE);
     sceGuFinish();
     sceGuSync(0, 0);
     sceDisplayWaitVblankStart();
@@ -130,9 +130,15 @@ int main(void) {
 
         sceGumMatrixMode(GU_VIEW);
         sceGumLoadIdentity();
-        ScePspFVector3 cam = {0.0f, 6.0f, 12.0f};
-        ScePspFVector3 target = {0.0f, 0.0f, 0.0f};
-        ScePspFVector3 up = {0.0f, 1.0f, 0.0f};
+        ScePspFVector3 cam = {
+    player_x, 6.0f, player_z + 12.0f
+};
+        ScePspFVector3 target = {
+    player_x, 0.0f, player_z
+};
+        ScePspFVector3 up = {
+    0.0f, 1.0f, 0.0f
+};
         sceGumLookAt(&cam, &target, &up);
 
         sceGumMatrixMode(GU_MODEL);
