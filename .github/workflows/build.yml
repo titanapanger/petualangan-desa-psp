@@ -1,0 +1,31 @@
+
+name: Build Petualangan Desa PSP
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil source code
+        uses: actions/checkout@v4
+
+      - name: Kompilasi dengan PSPDEV
+        run: |
+          docker pull pspdev/pspdev:latest
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/src" \
+            -w /src \
+            pspdev/pspdev:latest \
+            make
+
+      - name: Simpan hasil build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Petualangan-Desa-PSP
+          path: |
+            EBOOT.PBP
+            PARAM.SFO
